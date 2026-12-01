@@ -21,4 +21,15 @@ Terimakasih kepada teman teman yang mau berkontribusi
 - 
 
 list yang sudah
-
+    1. halaman login udah, tapi belum bisa login sebagai admin maupun user
+    2. halaman dashboard admin sudah, tapu menu di navbar masih belum berfungsi
+    3. halaman manajemen produk udah, tapi menu navbar masih belum berfungsi
+    4. halaman kelola user udah, tapi navbar masih belum bisa di pakai
+    5. halaman transaksi untuk user belum
+    6. pop up untuk tambah produk baru belum
+    7. pop up untuk ubah produk belum
+    8. alert delete untuk produk belum
+    9. pop up tambah staf baru belum
+    10. pop up untuk ubah staf belum
+    11. alert untuk hapus staf belum
+    12. database belum    
