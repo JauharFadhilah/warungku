@@ -30,5 +30,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/users/access-log', [UserController::class, 'accessLog'])->name('users.access-log');
 });
 
+//krisna
 Route::get('/admin/pos', [PosController::class, 'index'])->name('admin.pos.index');
 Route::post('/admin/pos/checkout', [PosController::class, 'checkout'])->name('admin.pos.checkout');
