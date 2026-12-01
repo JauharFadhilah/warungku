@@ -7,7 +7,6 @@ WarungKu adalah aplikasi web kasir (Point of Sale) dan manajemen toko berbasis L
 - Desain [Stitch](https://stitch.google.com/projects/10951067549903736453).
 - BrainStorming [NoteBookLM](https://notebook.google.com/notebook/c116ca39-e9ab-4223-90e1-8d57bdbb18c0).
 - host [. .](https://laravel.com/docs/migrations)
-- Prompt [Gemini](https://share.gemini.google/YRCpM08MhYtR).
 
 simple is the best
 
@@ -20,3 +19,6 @@ simple is the best
 Terimakasih kepada teman teman yang mau berkontribusi 
 - Muhammad Arif Jauhar Fadhilah [jauharfadhilah@gmail.com](jauharfadhilah@gmail.com).
 - 
+
+list yang sudah
+
