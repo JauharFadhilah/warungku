@@ -11,6 +11,9 @@ Route::get('/', function () {
     return redirect()->route('admin.products.index');
 });
 
+// Alias route dashboard agar referensi route('dashboard') tetap berjalan
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
 // Rute Khusus Admin (Manajemen Produk & User)
 Route::prefix('admin')->name('admin.')->group(function () {
     
