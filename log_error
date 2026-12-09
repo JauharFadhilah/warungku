@@ -1,0 +1,43 @@
+ketika sudah project sudah di hosting ada beberapa error diantaranya :
+
+1. file .env yang perlu di konfigurasi ulang agar kompatibel dengan hosting, ini bisa diatasi dengan cara mengubah beberapa pengaturan, berikut detailnya
+
+    APP_NAME=Laravel
+    APP_ENV=production //awalnya lokal
+    APP_KEY=base64:W0hClsb50zKrU+e4iPbb8CywD0Ge0y/CeUMWVu0KlTQ=
+    APP_DEBUG=false //awalnya true agar debug tudak muncul ketika website mengalami error
+    APP_URL=https://warungku.page.gd //diganti ke alamat domain
+
+    APP_MAINTENANCE_DRIVER=file //awalnya database. diganti agar tidak membebani database
+
+    DB_CONNECTION=mysql
+    DB_HOST=sql111.infinityfree.com //diganti nama hostingan
+    DB_PORT=3306
+    DB_DATABASE=if0_43580855_warungku //nama database domain
+    DB_USERNAME=if0_43580855 //username hosting
+    DB_PASSWORD=Development0001 //password domain
+
+    SESSION_DRIVER=file //awalnya database. diganti agar tidak membebani database
+    QUEUE_CONNECTION=sync //awalnya database
+
+2. folder project yang berada di dalam htdocs belum terbaca karena hosting mencari dan masih membaca index.html di directory utama sebagai halaman awal website, sehingga diperlukan konfigurasi agar hostingan membaca folder /public didalam htdocs. hal ini bisa dilakukan dengan menambahkan file .htacces di dalam htdocs dengan isi sebagai berikut.
+
+    <IfModule mod_rewrite.c>
+        RewriteEngine On
+        RewriteRule ^(.*)$ public/$1 [L]
+    </IfModule>
+
+3. Di laravel bagian foto produk dan foto profil staf disimpan menggunakan disk public ke folder products dan stafff photos dengan menggunakan symbolic link, sehingga terjadi error. Ini dapat diatasi dengan mengarahkan seluruh penyajian file melalui route Laravel yang membaca langsung dari Storage disk public.
+
+    1. Membuat MediaController.php
+        Method show(string $path) memvalidasi path (memblokir path traversal .., null byte, dan file tersembunyi berawalan . seperti .gitignore).
+        Mengambil file dari Storage::disk('public'), menentukan Content-Type berdasarkan ekstensi (jpg, jpeg, png, webp, gif, svg dengan fallback mimeType()), dan mengirim header Cache-Control: public, max-age=86400.
+
+    2. Mendaftarkan route /media/{path} di routes/web.php
+        Route media.show menggunakan ->where('path', '.*') dan melewati middleware session/cookie/CSRF (StartSession, EncryptCookies, AddQueuedCookiesToResponse, ShareErrorsFromSession, ValidateCsrfToken) agar pemuatan banyak thumbnail sekaligus tidak membuka banyak koneksi database session (SESSION_DRIVER=database) di InfinityFree.
+
+    3. Memperbarui URL gambar di model:
+        Product::imageUrl() sekarang menghasilkan asset('media/...') untuk file hasil upload (tetap menjaga URL eksternal, path /..., dan aset statis images/...).
+        User::photoUrl() sekarang menghasilkan asset('media/...') untuk foto profil staf.
+    4. Memperbarui config/filesystems.php
+        Mengubah 'url' pada disk 'public' menjadi env('APP_URL').'/media'.

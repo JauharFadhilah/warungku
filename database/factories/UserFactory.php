@@ -24,12 +24,30 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'staff_code' => 'STF-'.fake()->unique()->numerify('####'),
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
+            'whatsapp' => '+62 812-'.fake()->numerify('####-####'),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => 'user',
+            'branch' => 'Cabang Utama - Pasar Baru',
+            'status' => 'Aktif',
+            'photo' => null,
+            'joined_at' => 'Des 2026',
+            'avatar_theme' => 'blue',
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Indicate that the user has the admin role.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => 'admin',
+        ]);
     }
 
     /**

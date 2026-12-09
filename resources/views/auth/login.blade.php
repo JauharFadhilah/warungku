@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Masuk - WarungKu v2.4</title>
+    <title>Masuk - WarungKu v1.0</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -40,7 +40,7 @@
                     <span class="text-slate-900">Warung</span><span class="text-red-600">Ku</span>
                 </h1>
                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wide bg-red-50 text-red-600 border border-red-100">
-                    v2.4
+                    v1.0
                 </span>
             </div>
 
@@ -245,8 +245,8 @@
             <p class="text-center text-xs text-slate-500 mt-3">
                 Sandi default: <span class="font-bold text-slate-700">123456</span>
             </p>
-        </section>
-    </main> --}}
+        </section> --}}
+    </main>
 
     <!-- Footer (Luar Card) -->
     <footer class="mt-7 flex flex-col items-center gap-3 text-center">

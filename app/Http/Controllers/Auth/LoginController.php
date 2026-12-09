@@ -35,7 +35,25 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/');
+            $user = $request->user();
+
+            if ($user && ! $user->isActive()) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()
+                    ->withErrors([
+                        'email' => 'Akun Anda sedang dinonaktifkan. Hubungi Administrator.',
+                    ])
+                    ->onlyInput('email', 'remember');
+            }
+
+            if ($user?->isAdmin()) {
+                return redirect()->intended(route('admin.dashboard'));
+            }
+
+            return redirect()->intended(route('pos.index'));
         }
 
         return back()

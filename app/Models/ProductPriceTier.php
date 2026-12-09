@@ -2,15 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
-class ProductPriceTier extends Model
+class ProductPriceTier extends ProductWholesale
 {
-    protected $fillable = ['product_id', 'min_qty', 'tier_note', 'wholesale_price'];
-
-    public function product(): BelongsTo
-    {
-        return $this->belongsTo(Product::class);
-    }
+    protected $table = 'product_wholesales';
 }
